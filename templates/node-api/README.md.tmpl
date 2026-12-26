@@ -1,0 +1,18 @@
+# [[.Name]]
+
+A dependency-free Node.js JSON API, scaffolded with [kept-starter](https://github.com/keptsh/starter).
+
+## Run
+
+```sh
+npm start                    # http://localhost:8080/healthz
+npm test
+docker build -t [[.Name]] . && docker run -p 8080:8080 [[.Name]]
+```
+
+| Method | Path | Description |
+|---|---|---|
+| GET | `/healthz` | Health check |
+| GET | `/hello/:name` | Example JSON endpoint |
+
+CI (`.github/workflows/ci.yml`) runs `npm test` and a Docker build on every push and pull request.

@@ -1,0 +1,20 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: check pages exist
+        run: test -s index.html && test -s style.css
+      - run: docker build -t [[.Name]]:${{ github.sha }} .
+      - name: smoke test
+        run: |
+          docker run -d --name site -p 8080:8080 [[.Name]]:${{ github.sha }}
+          sleep 2
+          curl -fsS http://localhost:8080/ | grep -q "<title>[[.Name]]</title>"

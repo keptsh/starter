@@ -1,0 +1,32 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { createServer } from "../app.js";
+
+async function withServer(fn) {
+  const server = createServer().listen(0);
+  await new Promise((r) => server.once("listening", r));
+  try {
+    await fn(`http://127.0.0.1:${server.address().port}`);
+  } finally {
+    server.close();
+  }
+}
+
+test("healthz", () =>
+  withServer(async (base) => {
+    const res = await fetch(`${base}/healthz`);
+    assert.equal(res.status, 200);
+    assert.equal((await res.json()).ok, true);
+  }));
+
+test("hello", () =>
+  withServer(async (base) => {
+    const res = await fetch(`${base}/hello/kept`);
+    assert.deepEqual(await res.json(), { message: "Hello, kept!" });
+  }));
+
+test("404", () =>
+  withServer(async (base) => {
+    const res = await fetch(`${base}/nope`);
+    assert.equal(res.status, 404);
+  }));

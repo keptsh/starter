@@ -1,0 +1,5 @@
+/data/
+/kept-starter
+*.test
+*.out
+.env

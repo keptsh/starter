@@ -1,0 +1,13 @@
+# [[.Name]]
+
+A static site, scaffolded with [kept-starter](https://github.com/keptsh/starter).
+
+## Run
+
+```sh
+python3 -m http.server 8080        # or any static file server
+docker build -t [[.Name]] . && docker run -p 8080:8080 [[.Name]]
+```
+
+The Docker image serves the site with unprivileged nginx on port 8080.
+CI (`.github/workflows/ci.yml`) builds the image and smoke-tests it on every push and pull request.
