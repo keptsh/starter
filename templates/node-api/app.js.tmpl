@@ -8,13 +8,18 @@ function send(res, status, body) {
 // createServer returns the HTTP server without listening, for tests.
 export function createServer() {
   return http.createServer((req, res) => {
-    const url = new URL(req.url, "http://localhost");
-    if (req.method === "GET" && url.pathname === "/healthz") {
+    let path;
+    try {
+      path = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+    } catch {
+      return send(res, 400, { error: "malformed URL" });
+    }
+    if (req.method === "GET" && path === "/healthz") {
       return send(res, 200, { ok: true, service: "[[.Name]]" });
     }
-    const m = url.pathname.match(/^\/hello\/([^/]+)$/);
+    const m = path.match(/^\/hello\/([^/]+)$/);
     if (req.method === "GET" && m) {
-      return send(res, 200, { message: `Hello, ${decodeURIComponent(m[1])}!` });
+      return send(res, 200, { message: `Hello, ${m[1]}!` });
     }
     send(res, 404, { error: "not found" });
   });

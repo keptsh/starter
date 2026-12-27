@@ -30,3 +30,9 @@ test("404", () =>
     const res = await fetch(`${base}/nope`);
     assert.equal(res.status, 404);
   }));
+
+test("malformed URL is a 400, not a crash", () =>
+  withServer(async (base) => {
+    const res = await fetch(`${base}/hello/%ff`);
+    assert.equal(res.status, 400);
+  }));

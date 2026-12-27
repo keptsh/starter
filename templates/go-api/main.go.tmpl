@@ -6,6 +6,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"time"
 )
 
 func main() {
@@ -14,7 +15,8 @@ func main() {
 		port = "8080"
 	}
 	log.Printf("[[.Name]] listening on :%s", port)
-	log.Fatal(http.ListenAndServe(":"+port, newMux()))
+	srv := &http.Server{Addr: ":" + port, Handler: newMux(), ReadHeaderTimeout: 10 * time.Second}
+	log.Fatal(srv.ListenAndServe())
 }
 
 func newMux() *http.ServeMux {
